@@ -65,6 +65,7 @@
              background: linear-gradient(var(--bg) 70%, transparent); }
   .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .chips::-webkit-scrollbar { display: none; }
+  @media (min-width: 900px) { .chips { flex-wrap: wrap; overflow-x: visible; } }
   .chip { flex: none; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2);
           color: var(--muted); font: inherit; font-size: .9rem; cursor: pointer; transition: all .15s; }
   .chip:hover { color: var(--ink); border-color: #4a4266; }
@@ -152,10 +153,10 @@
   <header class="hero">
     <span class="eyebrow"><span class="dot"></span>지금 만들고 있는 게임들</span>
     <h1>게임 프로젝트 허브</h1>
-    <p>인생 시뮬부터 카이로소프트풍 타이쿤, 키우기, 수집, 퍼즐, 액션, 캐주얼까지. 카드를 누르면 바로 플레이할 수 있어요.</p>
+    <p>인생 시뮬부터 카이로소프트풍 타이쿤, 키우기, 수집, 퍼즐, 액션, 추리, 캐주얼까지. 카드를 누르면 바로 플레이할 수 있어요.</p>
     <div class="stats">
       <div class="stat"><b id="n-live">9</b><span>플레이 가능</span></div>
-      <div class="stat"><b>7</b><span>장르</span></div>
+      <div class="stat"><b>8</b><span>장르</span></div>
       <div class="stat"><b>📱</b><span>모바일 지원</span></div>
     </div>
   </header>
@@ -172,6 +173,7 @@
       <button class="chip" data-f="collect" aria-pressed="false">🪨 수집</button>
       <button class="chip" data-f="puzzle" aria-pressed="false">🧩 퍼즐</button>
       <button class="chip" data-f="action" aria-pressed="false">⚔️ 액션</button>
+      <button class="chip" data-f="mystery" aria-pressed="false">🔎 추리</button>
       <button class="chip" data-f="casual" aria-pressed="false">🎲 캐주얼</button>
     </div>
   </nav>
@@ -180,6 +182,30 @@
     <section data-cat="new">
       <div class="sec-head"><h2>최신 등록</h2><span>새로 올라온 게임</span></div>
       <div class="grid">
+        <a class="card" style="--c:#e8913a" href="https://modakbul-eta.vercel.app" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">판타지 추리</span><span class="new-pill">NEW</span><img src="img/modakbul.jpg" alt="모닥불 곁에서 게임 화면" loading="lazy" width="645" height="807"><span class="play">▶ 플레이</span></div>
+          <div class="body">
+            <div class="title"><span class="emoji">🔥</span><h3>모닥불 곁에서</h3></div>
+            <p>국경 숲 갈림길의 모닥불 곁, 밤마다 찾아온 나그네의 옛이야기에서 어긋난 말을 짚어 내는 판타지 추리</p>
+            <div class="meta"><span class="badge">플레이 가능</span><span class="url">modakbul-eta.vercel.app</span></div>
+          </div>
+        </a>
+        <a class="card" style="--c:#c8963e" href="https://blackout-14min.vercel.app" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">10분 추리</span><span class="new-pill">NEW</span><img src="img/blackout-14min.jpg" alt="정전된 14분 게임 화면" loading="lazy" width="645" height="807"><span class="play">▶ 플레이</span></div>
+          <div class="body">
+            <div class="title"><span class="emoji">🎂</span><h3>정전된 14분</h3></div>
+            <p>불이 꺼진 14분 사이 케이크 가게에서 사라진 청혼 반지. 조사 6번으로 범인 한 명을 찾는 짧은 추리</p>
+            <div class="meta"><span class="badge">플레이 가능</span><span class="url">blackout-14min.vercel.app</span></div>
+          </div>
+        </a>
+        <a class="card" style="--c:#d9a55b" href="https://sageon-sucheop.vercel.app" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">추리 사건집</span><span class="new-pill">NEW</span><img src="img/sageon-sucheop.jpg" alt="사건 수첩 게임 화면" loading="lazy" width="645" height="807"><span class="play">▶ 플레이</span></div>
+          <div class="body">
+            <div class="title"><span class="emoji">📓</span><h3>사건 수첩</h3></div>
+            <p>케이크 가게·방송국·동네 목욕탕·종갓집까지, 조사하고 카드를 잇고 거짓을 깨서 범인을 찾는 추리 사건 4화 모음</p>
+            <div class="meta"><span class="badge">플레이 가능</span><span class="url">sageon-sucheop.vercel.app</span></div>
+          </div>
+        </a>
         <a class="card" style="--c:#ff8fbf" href="https://cat-witch.vercel.app" target="_blank" rel="noopener">
           <div class="thumb"><span class="tag">3D 슈팅</span><span class="new-pill">NEW</span><img src="img/cat-witch.jpg" alt="고양이 마녀 게임 화면" loading="lazy" width="645" height="807"><span class="play">▶ 플레이</span></div>
           <div class="body">
@@ -510,6 +536,36 @@
             <div class="title"><span class="emoji">⚔️</span><h3>받아치기</h3></div>
             <p>바닥에 번쩍이는 공격을 닿는 순간 튕겨내 보스의 자세를 무너뜨리고, 한 칼에 끝내는 보스 연전 로그라이크</p>
             <div class="meta"><span class="badge">플레이 가능</span><span class="url">parry-boss.vercel.app</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section data-cat="mystery">
+      <div class="sec-head"><h2>추리</h2><span>거짓말 사이의 단서</span></div>
+      <div class="grid">
+        <a class="card" style="--c:#e8913a" href="https://modakbul-eta.vercel.app" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">판타지 추리</span><img src="img/modakbul.jpg" alt="모닥불 곁에서 게임 화면" loading="lazy" width="645" height="807"><span class="play">▶ 플레이</span></div>
+          <div class="body">
+            <div class="title"><span class="emoji">🔥</span><h3>모닥불 곁에서</h3></div>
+            <p>국경 숲 갈림길의 모닥불 곁, 밤마다 찾아온 나그네의 옛이야기에서 어긋난 말을 짚어 내는 판타지 추리</p>
+            <div class="meta"><span class="badge">플레이 가능</span><span class="url">modakbul-eta.vercel.app</span></div>
+          </div>
+        </a>
+        <a class="card" style="--c:#c8963e" href="https://blackout-14min.vercel.app" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">10분 추리</span><img src="img/blackout-14min.jpg" alt="정전된 14분 게임 화면" loading="lazy" width="645" height="807"><span class="play">▶ 플레이</span></div>
+          <div class="body">
+            <div class="title"><span class="emoji">🎂</span><h3>정전된 14분</h3></div>
+            <p>불이 꺼진 14분 사이 케이크 가게에서 사라진 청혼 반지. 조사 6번으로 범인 한 명을 찾는 짧은 추리</p>
+            <div class="meta"><span class="badge">플레이 가능</span><span class="url">blackout-14min.vercel.app</span></div>
+          </div>
+        </a>
+        <a class="card" style="--c:#d9a55b" href="https://sageon-sucheop.vercel.app" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">추리 사건집</span><img src="img/sageon-sucheop.jpg" alt="사건 수첩 게임 화면" loading="lazy" width="645" height="807"><span class="play">▶ 플레이</span></div>
+          <div class="body">
+            <div class="title"><span class="emoji">📓</span><h3>사건 수첩</h3></div>
+            <p>케이크 가게·방송국·동네 목욕탕·종갓집까지, 조사하고 카드를 잇고 거짓을 깨서 범인을 찾는 추리 사건 4화 모음</p>
+            <div class="meta"><span class="badge">플레이 가능</span><span class="url">sageon-sucheop.vercel.app</span></div>
           </div>
         </a>
       </div>
